@@ -16,7 +16,7 @@ So you build the Docker **image** (the box's recipe) once, and after that you on
 
 1. **Install Docker Desktop** and open it. Wait until it says the engine is running.
    - Windows: also install WSL2 (Linux inside Windows). See [WSL and Windows](WSL-and-Windows) for which way to run.
-   - Mac: also install XQuartz; follow `macos_setup.md` in the repo, which wraps every command in `bash docker/mac/go2.sh`.
+   - Mac: also install XQuartz; follow [Mac setup](Mac-setup), which wraps every command in `bash docker/mac/go2.sh`.
 2. **Check Docker works.** In a terminal:
    ```shell
    docker info
@@ -54,8 +54,10 @@ You are set up. From here, the [Docker](Docker) page explains the daily edit loo
 
 1. [Docker](Docker) - how the image and container work, the edit loop, and handy shortcuts. Read this after the steps above.
 2. [WSL and Windows](WSL-and-Windows) - the two ways to run on Windows, and how to get RViz windows to appear.
-3. [Lab checklist](Lab-checklist) - what to do before and at the lab to connect to the real Oak.
-4. [Test log](Test-log) - what we tested on Oak, what passed, and what is still open.
+3. [Mac setup](Mac-setup) - running the container on a Mac, with RViz through XQuartz.
+4. [Command cheat sheet](Command-cheat-sheet) - copy-paste commands for RViz, the map viewers, keyboard driving, auto mapping and rebuilds.
+5. [Lab checklist](Lab-checklist) - what to do before and at the lab to connect to the real Oak.
+6. [Test log](Test-log) - what we tested on Oak, what passed, and what is still open.
 
 ## Going to the lab
 
@@ -71,7 +73,7 @@ Ask a teammate for them, then follow the [Lab checklist](Lab-checklist).
 ## Who's on it
 
 - Noah wrote a repeatable lab-testing workflow for his Oak Control dashboard (`docs/DASHBOARD_LAB_GUIDE.md` on branch `feat/desktop-app-prototype`, not on master yet). He also moved all ROS packages into `src/` and organized the root docs.
-- Adib wrote the Mac setup (`macos_setup.md`, `docker/mac/`).
+- Adib wrote the [Mac setup](Mac-setup) (`docker/mac/`).
 - Max keeps the [test log](Test-log).
 - TODO(owner): confirm the minimum laptop RAM (the README says about 16 GB).
 
