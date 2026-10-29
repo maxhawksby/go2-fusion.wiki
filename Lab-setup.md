@@ -58,6 +58,7 @@ You are set up. From here, the [Docker](Docker) page explains the daily edit loo
 4. [Command cheat sheet](Command-cheat-sheet) - copy-paste commands for RViz, the map viewers, keyboard driving, auto mapping and rebuilds.
 5. [Lab checklist](Lab-checklist) - what to do before and at the lab to connect to the real Oak.
 6. [Test log](Test-log) - what we tested on Oak, what passed, and what is still open.
+7. [Simulator](Simulator) - a pretend Oak in Gazebo: watch the auto mapper with no robot, or run it 10 times and get a score table.
 
 ## Going to the lab
 

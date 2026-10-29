@@ -61,6 +61,7 @@ Part of: [Maps and navigation](Maps-and-navigation)
 - [Lidar](Lidar) - reads `/scan` and `/point_cloud2` to check it is safe to move.
 - [twist_mux](twist_mux) - recovery moves on `/cmd_vel_mapper` (priority 6).
 - [RViz panels](RViz-panels) - the AutoMapper panel starts and stops it.
+- [Simulator](Simulator) - try it with no robot, or score it over 10 runs.
 
 ## How it breaks
 
