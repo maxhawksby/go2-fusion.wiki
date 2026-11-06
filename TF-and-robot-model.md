@@ -29,7 +29,7 @@ Part of: [Senses](Senses)
 - [SLAM](SLAM) - publishes `map` -> `odom`.
 - [Lidar](Lidar) and [Camera](Camera) - their messages are stamped with `odom` and `front_camera`.
 - [Nav2](Nav2), [Auto mapper](Auto-mapper), [Map viewers](Map-viewers) - all look up where `base_link` is on `map`.
-- [Object detection](Object-detection) - the in-progress map memory uses TF to put objects on the map.
+- [Object detection](Object-detection) - the unmerged map-memory branch uses TF to put objects on the map.
 
 ## How it breaks
 

@@ -23,7 +23,7 @@ The code is split into layers: `domain/` (plain data and constants, like the rob
 Turn parts off with arguments such as `rviz2:=false`, `nav2:=false`, `slam:=false`, `foxglove:=false`, `joystick:=false`, `teleop:=false`. `driver:=false` leaves out the driver itself; the [Simulator](Simulator) uses it to run the same stack with its own stand-in driver.
 Other launch files (`robot_cpp`, `navigation`, `mapping`, `webrtc_web`) are variants; note `webrtc_web.launch.py` skips twist_mux.
 
-**Configs** live in `config/`: `twist_mux.yaml`, `joystick.yaml`, `nav2_params.yaml`, `mapper_params_online_async.yaml` (SLAM) and the RViz layouts.
+**Configs** live in `config/`: `twist_mux.yaml`, `joystick.yaml`, `nav2_params.yaml` (explained on the [Nav2](Nav2) page), `mapper_params_online_async.yaml` (SLAM) and the RViz layouts.
 
 ## Connects to
 
@@ -42,7 +42,7 @@ Other launch files (`robot_cpp`, `navigation`, `mapping`, `webrtc_web`) are vari
 
 ## Who's on it and what's next
 
-Luis ported reconnect, drop detection and the stop fix. Adib is next looking at odometry reliability and turn accuracy. Max has an unmerged branch, `fix/nav-obstacle-safety`, that makes the driver stop on stale sensors. TODO(owner): an owner for this package.
+Luis ported reconnect, drop detection and the stop fix. Adib is next looking at odometry reliability and turn accuracy. Max has an unmerged branch, `max/fix/nav-obstacle-safety`, that makes the driver stop on stale sensors; its pull request (#20) was closed without merging on 2026-10-26. TODO(owner): an owner for this package.
 
 ## The code
 

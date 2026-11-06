@@ -43,7 +43,7 @@ All of it runs on the laptop, inside Docker, as part of the normal robot stack (
 
 ## How it connects to the other hubs
 
-- [Senses](Senses) - provides `/scan`, `/point_cloud2` and the TF tree. Object detection's in-progress memory pins objects to this hub's `map` frame.
+- [Senses](Senses) - provides `/scan`, `/point_cloud2` and the TF tree. Object detection's unmerged map-memory branch pins objects to this hub's `map` frame.
 - [Driving](Driving) - twist_mux and the [RViz panels](RViz-panels) (map viewer, AutoMapper, keyboard) live there; manual driving overrides everything here.
 - [Brains](Brains) - the [LLM agent](LLM-agent) and [Object navigation](Object-navigation) also send the robot places.
 - [Driver](Driver) - if the robot link drops, the map stops growing and Nav2 stops.

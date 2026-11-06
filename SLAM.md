@@ -29,7 +29,7 @@ Each time Oak has moved 0.2 m or turned 0.2 rad (about 11 degrees), slam_toolbox
 - [Nav2](Nav2) - plans on `/map` and uses `map` to know where the robot is.
 - [Auto mapper](Auto-mapper) - looks for unexplored edges of `/map`.
 - [Map viewers](Map-viewers) and [RViz panels](RViz-panels) - show `/map`.
-- [Object detection](Object-detection) - the in-progress object memory is pinned to the `map` frame.
+- [Object detection](Object-detection) - the unmerged map-memory branch pins objects to the `map` frame.
 
 ## How it breaks
 
