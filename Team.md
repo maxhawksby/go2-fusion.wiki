@@ -12,7 +12,7 @@ Oak is built by **Team 48**, a five-student senior design team (the dashboard's 
 | --- | --- | --- |
 | **Luis** | Auto mapper: making Oak explore a room reliably | [Auto mapper](Auto-mapper), [SLAM](SLAM), [Nav2](Nav2) |
 | **Adib** | Local Ollama/Qwen [LLM agent](LLM-agent); next, odometry and turn accuracy | [LLM agent](LLM-agent) |
-| **Noah** | Oak Control dashboard and its ROS 2 bridge; reviewed Piper TTS | [Voice](Voice), [Posture](Posture) |
+| **Noah** | Mapping scoreboard: run recording, reports and replay; later the Oak Control dashboard | [Scoreboard](Scoreboard), [Maps and navigation](Maps-and-navigation) |
 | **Jeth** | Piper text-to-speech through Oak's speaker | [Voice](Voice) |
 | **Max** | Computer vision: YOLO object memory; leads the wiki | [Object detection](Object-detection), this hub |
 

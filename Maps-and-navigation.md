@@ -12,6 +12,7 @@ Think of how you would find your way around a new building:
 2. Someone points at a spot on the plan and you plan a route around the furniture and walk it, stepping around anything in the way. That is **[Nav2](Nav2)**.
 3. Nobody points anywhere, so you go and check the doorways and corners you haven't seen yet, until the plan is complete. That is the **[Auto mapper](Auto-mapper)**.
 4. A friend watches the plan fill in on a screen and taps where you should go next. Those are the **[Map viewers](Map-viewers)** (and RViz).
+5. A judge records the run, saves its evidence and compares repeated trials. That is the **[Scoreboard](Scoreboard)**.
 
 All of it runs on the laptop, inside Docker, as part of the normal robot stack (`robot.launch.py` starts SLAM and Nav2 by default). It is built from the [Senses](Senses): the lidar's flat scan `/scan` and the robot's odometry, tied together by TF.
 
@@ -21,6 +22,7 @@ All of it runs on the laptop, inside Docker, as part of the normal robot stack (
 2. [Nav2](Nav2) - plans a path to a goal on the map and steers Oak along it, publishing on `/cmd_vel` (twist_mux priority 5).
 3. [Auto mapper](Auto-mapper) - autonomous frontier exploration: finds unexplored edges of the SLAM map and sends Nav2 goals there. It moves the robot on its own.
 4. [Map viewers](Map-viewers) - two learning viewers of the live map: an SFML C++ window where a click sends a Nav2 goal, and a read-only Julia dashboard.
+5. [Scoreboard](Scoreboard) - measurement-only recording, reports and deterministic bag replay for automapper trials.
 
 ## Three words you will meet everywhere
 
@@ -48,6 +50,7 @@ All of it runs on the laptop, inside Docker, as part of the normal robot stack (
 - [Brains](Brains) - the [LLM agent](LLM-agent) and [Object navigation](Object-navigation) also send the robot places.
 - [Driver](Driver) - if the robot link drops, the map stops growing and Nav2 stops.
 - [Lab setup](Lab-setup) - how to get the stack running before any of this works.
+- [Scoreboard](Scoreboard) - records evidence from this hub without sending movement commands.
 
 ## Where things stand
 
