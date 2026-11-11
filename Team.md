@@ -6,15 +6,9 @@ Part of: [Oak](Home)
 
 ## Who works on Oak
 
-Oak is built by **Team 48**, a five-student senior design team (the dashboard's title reads "UConn Team 48"). Each person has a main focus this week:
+Oak is built by **Team 48**, a five-student senior design team: Luis, Adib, Noah, Jeth and Max.
 
-| Person | Working on now | Closest pages |
-| --- | --- | --- |
-| **Luis** | Auto mapper: making Oak explore a room reliably | [Auto mapper](Auto-mapper), [SLAM](SLAM), [Nav2](Nav2) |
-| **Adib** | Local Ollama/Qwen [LLM agent](LLM-agent); next, odometry and turn accuracy | [LLM agent](LLM-agent) |
-| **Noah** | Mapping scoreboard: run recording, reports and replay; later the Oak Control dashboard | [Scoreboard](Scoreboard), [Maps and navigation](Maps-and-navigation) |
-| **Jeth** | Piper text-to-speech through Oak's speaker | [Voice](Voice) |
-| **Max** | Computer vision: YOLO object memory; leads the wiki | [Object detection](Object-detection), this hub |
+Who owns which part of the goal is on the [Roadmap](Roadmap) under "Who owns what". What each person is doing right now is their open GitHub issues and pull requests, not a list on this page.
 
 More detail on each person, and how to reach them, is on [People](People).
 

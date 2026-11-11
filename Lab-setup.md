@@ -70,7 +70,7 @@ Ask a teammate for them, then follow the [Lab checklist](Lab-checklist).
 
 - Every program page (for example [Keyboard teleop](Keyboard-teleop) or [Nav2](Nav2)) assumes the container from this hub is running.
 - The [Driver](Driver) is what Docker starts by default: `robot.launch.py`, the full robot stack.
-- The [Test log](Test-log) feeds the open issues on the [Oak](Home) front page and the [Roadmap](Roadmap).
+- The [Test log](Test-log) records each session; anything still broken becomes a GitHub issue, and the results feed the [Roadmap](Roadmap) scorecard.
 
 ## Who's on it
 
