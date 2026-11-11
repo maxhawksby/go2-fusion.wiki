@@ -4,6 +4,17 @@ The auto mapper lets Oak map a room by itself: it keeps finding the edges of wha
 
 Part of: [Maps and navigation](Maps-and-navigation)
 
+## Recovery candidate under review
+
+Jeth's recovery change (original commit fd78cac) is being reviewed separately
+from the Header repair. It adds backward diagonal moves and a bounded Nav2
+turn toward open scan space, and reduces false cancellation during turns.
+Some close-wall moves use a non-worsening clearance test rather than the old
+conservative envelope. Five matched hallway starts averaged 52.6% coverage
+versus 39.9% without this change, with zero collisions but no completed maps.
+This is simulation evidence, not physical Oak validation. Keep the callback
+ownership and scoring repairs separate when reviewing this recovery change.
+
 ## How it works
 
 **Frontiers.** On the [SLAM](SLAM) map, every 5 cm square is free, wall, or unknown. A frontier is a free square right next to an unknown one: the border between "explored" and "not yet seen". Imagine exploring a dark building with a flashlight: the frontier is every doorway and corner you have glimpsed but not walked through. Go stand at a frontier, look around, and the map grows. Repeat until there are no frontiers left.
