@@ -19,6 +19,14 @@ Accuracy stays `null` until the team has a measured-floor-plan scorer. A run
 without an answer key also stores completeness as `null`; the scoreboard never
 invents a percentage.
 
+When an answer key is supplied, its floor mask and alignment are prepared once
+before recording starts. Each new SLAM map reuses those fixed points with its
+current size, origin and resolution. Rebuilding the answer key for every map
+was a measured multi-second callback bottleneck in hallway recordings with
+undercounted distance and apparent jumps. The one-metre discontinuity filter is unchanged. Existing
+recordings retain their original scores; replay writes a separate derived run.
+Runtime distance parity must still be checked after this optimization.
+
 ## Interfaces
 
 The recorder listens to `/map`, `/odom`, `/sim/bumper` when available, and the
