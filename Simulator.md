@@ -31,15 +31,15 @@ Part of: [Lab setup](Lab-setup)
 **Same wiring as the real robot.** The simulator starts the real stack, `robot.launch.py`, with one change: the [Go2 driver](Go2-driver) is swapped for a stand-in, `sim_driver`. The stand-in speaks the driver's topics:
 
 - it takes commands from `/cmd_vel_out` ([twist_mux](twist_mux)'s output) and passes them to Gazebo after a short delay;
-- it publishes `/odom` and the `odom` -> `base_link` link of the [TF tree](TF-and-robot-model), with made-up step-counting error added;
+- it publishes `/odom` and the `odom` -> `base_link` link of the [TF tree](TF-and-robot-model), with made-up step-counting error added. `/odom` reports zero speed by default, like Oak's real driver, which never fills in the speed part. Nav2's local planner reads that speed, most of all in the last 0.3 m before a goal;
 - it publishes `/point_cloud2` in the `odom` frame, like the real driver, from a simulated lidar under Oak's chin (where `go2.urdf` puts it); `pointcloud_to_laserscan` turns it into `/scan` as usual;
 - it publishes a standing `/joint_states`, so RViz draws the legs.
 
-So SLAM, Nav2, twist_mux and the auto mapper run unchanged. `/imu` and `/go2_states` are not simulated. The front camera is optional and off unless you ask for it (see the dials): rendering it costs CPU on a laptop with no GPU. The cloud reaches `lidar_to_pointcloud` through the same `/robot0/point_cloud2` -> `/point_cloud2` rename as on the robot (the open topic question in the [Test log](Test-log) applies here too).
+So SLAM, Nav2, twist_mux and the auto mapper run unchanged. A parity test (`test/test_sim_parity.py`) fails if the stand-in's topic names, frames, queue sizes or `/odom` speed stop matching the real driver, or if `sim.launch.py` starts `robot.launch.py` with other settings than Oak uses. `/imu` and `/go2_states` are not simulated. The front camera is optional and off unless you ask for it (see the dials): rendering it costs CPU on a laptop with no GPU. The cloud reaches `lidar_to_pointcloud` through the same `/robot0/point_cloud2` -> `/point_cloud2` rename as on the robot (the open topic question in the [Test log](Test-log) applies here too).
 
 **Kept away from the real robot.** The simulator uses ROS domain 42 and talks only inside your computer (`ROS_LOCALHOST_ONLY=1`), so its drive commands can never reach a real Oak on the network. To look at its topics from another terminal, first run `export ROS_DOMAIN_ID=42 ROS_LOCALHOST_ONLY=1`.
 
-**The world.** `placeholder_rooms` is a made-up 10 x 8 m flat: four rooms, 1.2 m doorways, two routes round (so SLAM can close a loop), a few furniture boxes and a pillar. It is not the lab. Jeth is building a tape-measured lab world (issue #28); any world drops in with `world:=`.
+**The world.** `placeholder_rooms` is a made-up 10 x 8 m flat: four rooms, 1.2 m doorways, two routes round (so SLAM can close a loop), a few furniture boxes and a pillar. It is not the lab. The tape-measured lab world (issue [#28](https://github.com/maxhawksby/go2-fusion/issues/28)) was closed as not planned in the 2026-11-15 issue reset, so there is no lab world yet. Any world drops in with `world:=`.
 
 ## ITE-inspired hallways
 
@@ -196,11 +196,11 @@ Launch arguments (for `sim.launch.py`, or after `--` for trials). The odometry a
 | `odom_drift_yaw` | 0 | Steady heading drift, radians per meter walked (a slow curve SLAM has to fix) |
 | `cmd_latency` | 0.1 | Seconds between a drive command and Oak moving |
 | `seed` | 0 | Odometry noise seed (0 = different every run) |
-| `camera_rate` | 0, or 5 with `vlm_mode` on | Front camera pictures per second on `/camera/image_raw`, 640 x 360. 0 means no camera. Its 90 degree view is a guess. TODO(owner): measure the real camera's |
+| `camera_rate` | 0, or 5 with `vlm_mode` on | Front camera pictures per second on `/camera/image_raw`, 640 x 360. 0 means no camera. It sees 90 degrees across ([world_tools.py](https://github.com/maxhawksby/go2-fusion/blob/426e5314386451e7720971e3eb55b425584e859e/src/go2_sim/go2_sim/world_tools.py#L83)). The real camera sees about 73 degrees across, worked out from its lens calibration ([front_camera_720.yaml](https://github.com/maxhawksby/go2-fusion/blob/426e5314386451e7720971e3eb55b425584e859e/src/go2_robot_sdk/calibration/front_camera_720.yaml)) |
 | `vlm_mode` | `off` | The auto mapper's [VLM](Auto-mapper#using-the-vlm) goal ranking: `off`, `shadow` or `active`. Only used with `explore:=true` |
 | `vlm_url`, `vlm_model` | empty | Where the VLM server is and which model to ask, passed to the auto mapper |
 
-In `sim.yaml` only: `odom_scale_xy` and `odom_scale_yaw` (Oak says it went or turned a few % more than it did), `cmd_timeout` (Oak stops after 0.5 s without commands), speed and acceleration limits, the lidar mount position, and the self-filter box that drops lidar points on Oak's own head and legs (kept inside the 0.36 m nose, so something touching the nose is still seen). TODO(owner): measure Oak's real odometry error, command delay and stop timeout, and set these defaults from them.
+In `sim.yaml` only: `odom_true_speed` (default `false`; `true` puts Gazebo's true speed on `/odom`, which is how every simulator run before issue #106 worked, so to compare with those runs turn it on through a custom `params_file`), `odom_scale_xy` and `odom_scale_yaw` (Oak says it went or turned a few % more than it did), `cmd_timeout` (Oak stops after 0.5 s without commands), speed and acceleration limits, the lidar mount position, and the self-filter box that drops lidar points on Oak's own head and legs (kept inside the 0.36 m nose, so something touching the nose is still seen). TODO(owner): measure Oak's real odometry error, command delay and stop timeout, and set these defaults from them.
 
 ## Adding a world
 
@@ -210,7 +210,7 @@ Put the `.sdf` file anywhere and pass `world:=/ros2_ws/src/<path>.sdf`. Two rule
 
 The first 10-run batch in the placeholder world, default dials, real-time factor 1.0: **1 of 10 finished, mean map completeness 78.3 % (47.7 to 99.5 %), 0 collisions, 135 m walked**, about 4.5 minutes per run. Eight of the nine unfinished runs ended stuck at or beside a 1.2 m doorway (real doors are narrower).
 
-Getting there, the simulator caught bugs in [Nav2](Nav2) (the costmap stall below) and in the [Auto mapper](Auto-mapper)'s unstuck move (three ways it refused every escape). That batch ran with the first version of those fixes, before the unstuck move learned to check Oak's whole body through its allowed drift. With the final version, one 8-minute run (seed 1, 2026-10-31) mapped 48.3 %, with 0 costmap timeouts and 0 collisions, but latched stopped next to the 1.2 m doorway after 44 s ("no safe direction: rear and both sides lack clearance") and never moved again. Master without the fixes maps 5.0 % in the same run. TODO(Max): re-run the 10-run batch with the final fixes.
+Getting there, the simulator caught bugs in [Nav2](Nav2) (the costmap stall below) and in the [Auto mapper](Auto-mapper)'s unstuck move (three ways it refused every escape). That batch ran with the first version of those fixes, before the unstuck move learned to check Oak's whole body through its allowed drift. With the final version, one 8-minute run (seed 1, 2026-10-31) mapped 48.3 %, with 0 costmap timeouts and 0 collisions, but latched stopped next to the 1.2 m doorway after 44 s ("no safe direction: rear and both sides lack clearance") and never moved again. Master without the fixes maps 5.0 % in the same run. The 10-run batch was run again with the final fixes on 2026-11-06, on master `714de91`: 0 of 10 finished, mean 71.0 % (34.9 to 99.4 %), 0 collisions, 124.7 m walked. Eight of the ten latched on "no safe direction" ([Experiments](Experiments), recorded in [1648e94](https://github.com/maxhawksby/go2-fusion/commit/1648e943ec5ae0d3a839ee45fb0e6b4330896408)).
 
 Every simulator experiment since 2026-11-06 (hypothesis, change, runs, why each run quit, verdict) is logged in the [experiments journal](Experiments).
 
@@ -259,18 +259,37 @@ the [experiments journal](Experiments) for the evidence and limitations.
 - **Nav2 drives Oak to within 0.05-0.25 m of door jambs, the pillar and furniture**, then reports "No valid trajectories" or "Failed to make progress". TODO(Luis): does Oak get that close on the real floor?
 - **`go2.urdf`'s fixed `odom` -> `base_link` joint** puts `base_link` on the floor until odometry starts; a lidar cloud sent before then shows the floor as walls. The stand-in driver now waits for odometry first. The real driver might hit the same thing at startup (see [TF and robot model](TF-and-robot-model)).
 
+## Known differences from Oak
+
+The simulator runs Oak's real stack, but a stand-in driver feeds it. Each row is a way that stand-in differs from Oak, so a fix can pass here and still fail on the robot. Issue #109 tracks them. "The lab bag" is one recording of Oak's lidar cloud and odometry, planned in issue #103 and the [Next lab visit](Next-lab-visit) page. Step numbers are steps on that page.
+
+| What differs | Simulator | Oak | Status | Closed by |
+| --- | --- | --- | --- | --- |
+| Speed in `/odom` | The true speed | Always zero. The driver never sets it. | Fixed in #107, not merged yet | Pull request #107 |
+| Lidar queue depth | 5 | 1 | Fixed in #107, not merged yet | Pull request #107 |
+| What the lidar cloud is | One clean sweep | Oak's own 3D map, piling up in `odom` | Accepted for now | The lab bag, step 2 |
+| Points on Oak's own body | Filtered out | Not filtered. Oak froze on close returns in an empty hallway on 2026-11-08. | Accepted for now | The lab bag, step 4 |
+| `base_link` height and tilt | Fixed at 0.32 m, always level | Drifts and tilts | Accepted for now | The lab bag, step 7 |
+| Lidar range | 12 m | The stack is set for about 20 m. Oak's real range is not known. | Being changed to 20 m (issue #109) | Step 4 measures the real range |
+| Body and motion | A 0.70 x 0.31 m box that slides, with a 0.1 s delay | Legs. The delay was never measured. | Accepted for now | Steps 5 and 7 |
+| Lidar cloud before odometry at start-up | Held back until odometry starts | No guard | Accepted. Without the guard, the simulator draws fake walls, so we keep it. | The lab bag, step 2, shows whether Oak ever sends a cloud first |
+| How the explorer starts | A plain node from the launch file | From the RViz panel, so an RViz crash ends the run | Accepted on purpose. Copying Oak here would make the simulator worse. | Fixed on the lab side. Step 6 starts the explorer from a terminal. |
+
+A good simulator score is a first check, not proof. When a measurement lands, edit its row in this table to close it.
+
 ## How it breaks
 
 - **"Gazebo's `ign` command is missing".** The image is older than the simulator: run `docker compose build`.
 - **No lidar, startup timeout.** The headless lidar is drawn with OpenGL; without a GPU, Mesa's software renderer (llvmpipe) does it, which works (tested, see the box at the top). If the trial log says `startup timeout: no lidar on /point_cloud2`, look at `logs/run_01_launch.log` for OpenGL errors.
 - **Runs slower than real time.** The auto mapper's waits are in wall-clock seconds, so a slow simulator makes it give up early and scores look worse than they are. The trial runner prints a real-time factor per run. Below about 0.9, close the Gazebo window (on a laptop without a GPU it alone halves the speed) or close other programs. Fewer lidar points is not a fix: below 720 per ring, `/scan` gets holes the auto mapper treats as unsafe.
 - **It is kinder than the real Oak.** Perfectly flat floor, no people, no glass or mirrors, a cleaner lidar, and a body that slides instead of stepping. A good trial score is a first check, not proof; confirm on Oak and log it in the [Test log](Test-log).
+- **Old results are not comparable.** Runs before issue #106 had true speed on `/odom`, so Nav2 slowed down near goals differently. Compare new runs only with a new baseline. A guess, not measured: with zero speed, Nav2 may turn in place 0.25 to 0.3 m from a goal until its progress checker gives up; the simulator can now show this.
 - **Collisions push, not stop.** Gazebo keeps pushing Oak at the commanded speed while it touches a wall, so one long scrape counts as one bump.
 - **The RViz AutoMapper panel works** (it starts the auto mapper in the simulator's domain), but its Reset maps button restarts SLAM, which makes that run's score meaningless.
 
 ## Who's on it and what's next
 
-Max added the simulator (pull request #35). Next: Jeth's lab world (issue #28) in place of the placeholder, and real odometry and lidar numbers from Oak for the dials. TODO(owner): an owner for the simulator.
+Max added the simulator (pull request #35). Next: real odometry and lidar numbers from Oak for the dials. The lab-world issue (#28) was closed as not planned on 2026-11-15. TODO(owner): an owner for the simulator.
 
 ## The code
 
