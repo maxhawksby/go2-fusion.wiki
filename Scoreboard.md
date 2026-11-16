@@ -52,6 +52,13 @@ Git. It contains `run.json`, `scorecard.csv`, `report.md`, `timeline.csv`,
 `index.csv` has one row per run. Files are replaced atomically, so an interrupted
 run keeps its last complete checkpoint.
 
+The rosbag in `bag/` holds the map, odometry, the laser scan, the raw lidar
+point cloud (`/point_cloud2`), the local costmap, the velocity commands from
+Nav2 (`/cmd_vel`), from the auto mapper's recoveries (`/cmd_vel_mapper`) and the
+one sent to Oak (`/cmd_vel_out`), auto mapper events, goal status, TF and the
+log. The point cloud makes the bag much larger. TODO(Max): write the size of a
+5 minute run here after the next Oak run.
+
 ## Run it
 
 For the first physical-robot validation, follow the
