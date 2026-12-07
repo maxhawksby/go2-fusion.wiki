@@ -52,7 +52,7 @@ Part of: [Team](Team)
 
 ## People Oak builds on
 
-- **Riley Francis** wrote [ROS2-LLM-Nav](https://github.com/RileyFrancis/ROS2-LLM-Nav): the YOLO detector, [Object navigation](Object-navigation), the first [LLM agent](LLM-agent) and the speech-to-text tool. See [Decisions](Decisions).
+- **Riley Francis** wrote ROS2-LLM-Nav (a private repo): the YOLO detector, [Object navigation](Object-navigation), the first [LLM agent](LLM-agent) and the speech-to-text tool. See [Decisions](Decisions).
 - **@abizovnuralem** and contributors wrote [go2_ros2_sdk](https://github.com/abizovnuralem/go2_ros2_sdk), the base of the driver. Go there for upstream support.
 - **@tfoldi** wrote [go2-webrtc](https://github.com/tfoldi/go2-webrtc), used to connect over Wi-Fi.
 

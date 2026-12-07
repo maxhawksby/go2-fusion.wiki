@@ -10,7 +10,7 @@ The other hubs give Oak a body and senses. [Driving](Driving) moves it, the [Dri
 
 None of the programs here move Oak's legs directly. They work by sending messages on *topics* (named channels that ROS 2 programs use to pass data). For example, a brain program asks to walk by publishing a speed on its own drive topic. A referee called [twist_mux](twist_mux) then decides whose drive command wins. People with a keyboard or gamepad always win over the brains, so a human can take over at any moment.
 
-Most of this hub came from Riley Francis's project [ROS2-LLM-Nav](https://github.com/RileyFrancis/ROS2-LLM-Nav), which our team folded into this repo (see [Decisions](Decisions)). Some of it works today, and some is still being rebuilt.
+Most of this hub came from Riley Francis's project ROS2-LLM-Nav (a private repo), which our team folded into this repo (see [Decisions](Decisions)). Some of it works today, and some is still being rebuilt.
 
 ## The pages, in reading order
 
